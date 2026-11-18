@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chronic Romantic: Di Bawah Langit Harapan — Visual Novel & Simulasi Romansa HTML5</title>
+  <meta name="description" content="Simulasi romansa dan visual novel HTML5 puitis di bawah langit harapan berawan kumulus megah, berlatar pegunungan biru statis, dan hamparan padang bunga putih interaktif dengan dinamika karakter Tsundere." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main id="game-stage" role="application" aria-label="Simulasi Visual Novel Chronic Romantic">
+    <!-- LAYER CANVAS: Langit Harapan, Awan Kumulus, Pegunungan Biru Statis, Padang Bunga Putih Interaktif -->
+    <canvas id="world-canvas"></canvas>
+
+    <!-- OVERLAY PENCAHAYAAN HANGAT & KONTRAS TINGGI -->
+    <div class="cinematic-lighting-overlay" aria-hidden="true"></div>
+    <div class="vignette-overlay" aria-hidden="true"></div>
+
+    <!-- ANIMASI TRANSISI HALUS MENUJU ADEGAN RESOLUSI BERLARI BERSAMA -->
+    <div id="transition-bloom" aria-hidden="true"></div>
+
+    <!-- TOP HUD: JUDUL, VARIABEL KEPEKAAN, JARAK EMOSIONAL & KONTROL -->
+    <header class="top-hud">
+      <div class="hud-card brand-cluster">
+        <h1>Chronic Romantic: Langit Harapan</h1>
+        <div id="chapter-subtitle" class="chapter-subtitle">Babak I — Bayang Pegunungan Biru</div>
+      </div>
+
+      <div class="hud-card telemetry-cluster" aria-label="Indikator Emosional dan Kepekaan">
+        <!-- Variabel Kepekaan Pemain -->
+        <div class="meter-box" title="Tingkat Kepekaan membaca ketulusan tersembunyi (Dere) di balik penolakan tajam (Tsun). Capai 70%+ untuk membuka Resolusi Berlari Bersama.">
+          <div class="meter-header">
+            <span class="meter-label">Kepekaan Hati</span>
+            <span id="kepekaan-value" class="meter-value">35%</span>
+          </div>
+          <div class="meter-track">
+            <div id="kepekaan-fill" class="meter-fill kepekaan-fill" style="width: 35%;"></div>
+          </div>
+        </div>
+
+        <!-- Metafora Pegunungan Biru Statis: Jarak Emosional -->
+        <div class="meter-box" title="Metafora Latar Pegunungan Biru Statis: jarak dingin yang menyusut seiring tumbuhnya Kepekaan.">
+          <div class="meter-header">
+            <span class="meter-label">Jarak Pegunungan Biru</span>
+            <span id="distance-value" class="meter-value">65 km</span>
+          </div>
+          <div class="meter-track">
+            <div id="distance-fill" class="meter-fill distance-fill" style="width: 65%;"></div>
+          </div>
+        </div>
+
+        <!-- Status Dinamika Tsundere -->
+        <div class="mood-badge" title="Fluktuasi emosional karakter antara Tsun (penolakan tajam) dan Dere (kepedulian tersembunyi)">
+          <span id="mood-dot" class="mood-dot"></span>
+          <span id="mood-label">Tsun Defensif (82% Tsun · 18% Dere)</span>
+        </div>
+      </div>
+
+      <nav class="hud-card controls-cluster" aria-label="Kontrol Simulasi">
+        <button id="btn-instant-resolution" class="hud-btn" type="button" title="Langsung uji skenario akhir Berlari Bersama & Musik Ceria">
+          ✦ Demo Resolusi Lari Bersama
+        </button>
+        <button id="btn-meadow-view" class="hud-btn" type="button" title="Sembunyikan/Tampilkan panel dialog untuk berlari bebas di padang bunga">
+          Eksplorasi Padang Bunga
+        </button>
+        <button id="btn-open-log" class="hud-btn" type="button">
+          Log Narasi
+        </button>
+        <button id="btn-audio-toggle" class="hud-btn" type="button">
+          Suara: Aktif
+        </button>
+        <button id="btn-reset-story" class="hud-btn" type="button" title="Ulangi kisah dari Babak I">
+          Ulangi
+        </button>
+      </nav>
+    </header>
+
+    <!-- PETUNJUK INTERAKSI PADANG BUNGA -->
+    <aside class="meadow-hint-bar" aria-label="Petunjuk Kontrol Gerak Karakter">
+      <span>Gerakkan Karakter &amp; Sibak Bunga Putih:</span>
+      <span class="key-pill">A / D</span>
+      <span class="key-pill">◀ / ▶</span>
+      <span class="key-pill">Shift (Lari)</span>
+      <span>atau <strong>Klik Padang Rumput</strong></span>
+    </aside>
+
+    <!-- VISUAL NOVEL DIALOGUE STAGE -->
+    <section id="vn-stage-bottom" class="vn-stage-bottom" aria-label="Dialog Visual Novel">
+      <!-- Lensa Subteks: Mengungkap Dere di balik Tsun -->
+      <div id="subtext-lens-box" class="subtext-lens-box" role="region" aria-live="polite">
+        <div class="subtext-icon">✦</div>
+        <div class="subtext-content">
+          <div class="subtext-title">Lensa Kepekaan — Membaca Kepedulian Tersembunyi (Dere)</div>
+          <div id="subtext-dere-clue" class="subtext-dere-clue"></div>
+        </div>
+      </div>
+
+      <!-- Kartu Utama Potret & Dialog -->
+      <div class="vn-dialogue-card">
+        <!-- Potret SVG Ekspresif Alya Kirana -->
+        <div class="portrait-column">
+          <div id="portrait-mood-tag" class="portrait-mood-tag">TSUN · DEFENSIF</div>
+          <div id="portrait-svg-container" aria-label="Potret Ekspresi Alya Kirana"></div>
+        </div>
+
+        <!-- Kolom Narasi Puitis, Dialog & Pilihan -->
+        <div class="dialogue-column">
+          <div class="dialogue-top-row">
+            <div class="speaker-badge-group">
+              <span id="speaker-name" class="speaker-name">Alya Kirana</span>
+              <span id="speaker-role" class="speaker-role">Pasangan Tsundere · Di Padang Bunga Putih</span>
+            </div>
+            <div class="dialogue-utility-btns">
+              <button id="toggle-lens-btn" class="lens-btn" type="button" title="Gunakan kepekaan batin untuk melihat makna tersembunyi di balik kata-kata tajam Alya">
+                ✦ Baca Isyarat Hati (Subteks Dere)
+              </button>
+            </div>
+          </div>
+
+          <!-- Narasi Puitis Mendalam -->
+          <blockquote id="poetic-narration" class="poetic-narration"></blockquote>
+
+          <!-- Dialog Karakter (Tsun + Petunjuk Dere) -->
+          <div id="spoken-dialogue" class="spoken-dialogue"></div>
+
+          <!-- Umpan Balik Reaksi Emosional -->
+          <div id="reaction-feedback" class="reaction-feedback" role="status" aria-live="polite"></div>
+
+          <!-- Pilihan Respons Pemain -->
+          <div id="choices-container" class="choices-container" role="group" aria-label="Pilihan Respons Dialog"></div>
+
+          <!-- Tombol Lanjut ke Babak / Resolusi Berikutnya -->
+          <div id="next-action-row" class="next-action-row">
+            <button id="next-scene-btn" class="primary-action-btn" type="button">
+              Melangkah ke Babak Berikutnya →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODAL LOG NARASI -->
+    <div id="modal-log" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-log-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="modal-log-title">Jejarak Hati &amp; Log Narasi Puitis</h2>
+          <button id="btn-close-log" class="hud-btn" type="button">Tutup ✕</button>
+        </div>
+        <div id="modal-log-body" class="modal-body"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/audio.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/narrative.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
