@@ -42,19 +42,53 @@
 Chronic-romantic/
 ├── index.html          # Struktur utama HTML5, HUD Kepekaan, dan Panggung Visual Novel
 ├── css/
-│   └── styles.css      # Desain sinematik daylight glassmorphism & animasi transisi
+│   └── styles.css      # Desain sinematik daylight glassmorphism & tata letak responsif Android
 ├── js/
 │   ├── audio.js        # Web Audio API synthesizer (Musik Kontemplatif, Musik Ceria & SFX)
 │   ├── world.js        # Engine Canvas 2D (Langit, Awan Kumulus, Gunung Statis, Fisika Bunga)
 │   ├── narrative.js    # Array Dialog Tsundere, Narasi Puitis, Resolusi & Potret SVG
-│   └── main.js         # Pengendali utama game loop, input, dan state Kepekaan
+│   └── main.js         # Pengendali utama game loop, input sentuh/keyboard, dan state Kepekaan
+├── android/            # Proyek Android native (Capacitor v6, Fullscreen Immersive WebView, Ikon & Splash)
+├── scripts/
+│   └── build-web.js    # Skrip sinkronisasi aset HTML5 ke direktori www/
+├── .github/workflows/
+│   └── build-android-apk.yml # CI otomatis GitHub Actions untuk membangun Android APK
+├── capacitor.config.json
+├── package.json
 └── README.md           # Dokumentasi arsitektur & panduan interaksi
 ```
 
-## Cara Menjalankan
+## Cara Menjalankan (Web)
 
 Buka `index.html` secara langsung di peramban modern atau jalankan server HTTP statis:
 
 ```bash
 python3 -m http.server 8080
 ```
+
+## Port Android APK (Capacitor)
+
+Proyek ini telah di-*porting* menjadi aplikasi **Android APK** (`com.ryndebugging.chronicromantic`) dengan dukungan:
+- **Fullscreen Immersive Mode** (`MainActivity.java`) & akselerasi perangkat keras (`hardwareAccelerated="true"`).
+- **Kontrol Sentuh & Seret Padang Bunga** (*touch-drag* untuk menggerakkan karakter dan menyibak bunga putih kecil secara mulus di layar sentuh Android).
+- **Tata Letak Responsif Portrait & Landscape** dengan dukungan *safe-area inset*.
+- **Ikon Aplikasi Adaptif & Splash Screen Kustom** untuk seluruh kepadatan layar (`mdpi` – `xxxhdpi`).
+- **100% Offline Playable** termasuk sintesis musik Web Audio API tanpa koneksi internet.
+
+### Membangun APK Secara Lokal
+
+Prasyarat: Node.js 20+, Java 17 (JDK), dan Android SDK Platform 34 (`ANDROID_HOME`).
+
+```bash
+npm install
+npm run android:debug
+# Output: android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+Untuk *Release APK* bertanda tangan digital, atur variabel lingkungan `RELEASE_STORE_FILE`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_ALIAS`, dan `RELEASE_KEY_PASSWORD`, lalu jalankan:
+
+```bash
+npm run android:release
+# Output: android/app/build/outputs/apk/release/app-release.apk
+```
+

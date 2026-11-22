@@ -110,12 +110,17 @@ class MeadowWorld {
       }
     });
 
-    // Click or drag on canvas meadow to run toward that coordinate
+    // Click or touch-drag on canvas meadow to run toward that coordinate
+    this.isPointerDown = false;
+
     this.canvas.addEventListener('pointerdown', (e) => {
+      this.isPointerDown = true;
       const rect = this.canvas.getBoundingClientRect();
       const clickX = (e.clientX - rect.left) / this.width;
       const clickY = (e.clientY - rect.top) / this.height;
-      if (clickY > 0.35) {
+      this.cursorPos.x = e.clientX - rect.left;
+      this.cursorPos.y = e.clientY - rect.top;
+      if (clickY > 0.25) {
         this.pointerTargetX = Math.max(0.08, Math.min(0.92, clickX));
       }
     });
@@ -127,7 +132,16 @@ class MeadowWorld {
       this.cursorPos.vx = nx - this.cursorPos.x;
       this.cursorPos.x = nx;
       this.cursorPos.y = ny;
+      if (this.isPointerDown && ny / this.height > 0.25) {
+        this.pointerTargetX = Math.max(0.08, Math.min(0.92, nx / this.width));
+      }
     });
+
+    const releasePointer = () => {
+      this.isPointerDown = false;
+    };
+    window.addEventListener('pointerup', releasePointer);
+    window.addEventListener('pointercancel', releasePointer);
   }
 
   initSceneObjects() {

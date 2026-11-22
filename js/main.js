@@ -73,13 +73,15 @@ class ChronicRomanticGame {
   }
 
   bindEvents() {
-    // Inisialisasi audio pada interaksi pertama
+    // Inisialisasi audio pada interaksi pertama (termasuk sentuhan layar Android)
     const unlockAudio = () => {
       this.audio.init();
       window.removeEventListener('pointerdown', unlockAudio);
+      window.removeEventListener('touchstart', unlockAudio);
       window.removeEventListener('keydown', unlockAudio);
     };
-    window.addEventListener('pointerdown', unlockAudio);
+    window.addEventListener('pointerdown', unlockAudio, { passive: true });
+    window.addEventListener('touchstart', unlockAudio, { passive: true });
     window.addEventListener('keydown', unlockAudio);
 
     // Lensa Subteks ("Baca Isyarat Hati")

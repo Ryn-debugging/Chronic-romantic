@@ -1,0 +1,19 @@
+{
+  "name": "chronic-romantic",
+  "version": "1.0.0",
+  "description": "Chronic Romantic: Di Bawah Langit Harapan — Simulasi Romansa & Visual Novel Interaktif HTML5 & Android",
+  "private": true,
+  "scripts": {
+    "build:web": "node scripts/build-web.js",
+    "android:sync": "npm run build:web && npx cap sync android",
+    "android:debug": "npm run android:sync && cd android && ./gradlew assembleDebug",
+    "android:release": "npm run android:sync && cd android && ./gradlew assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
