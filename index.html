@@ -5,153 +5,349 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#104482" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>Chronic Romantic: Di Bawah Langit Harapan — Visual Novel & Simulasi Romansa HTML5</title>
-  <meta name="description" content="Simulasi romansa dan visual novel HTML5 puitis di bawah langit harapan berawan kumulus megah, berlatar pegunungan biru statis, dan hamparan padang bunga putih interaktif dengan dinamika karakter Tsundere." />
+  <title>Chronic Romantic: Di Bawah Langit Harapan</title>
+  <meta name="description" content="Simulasi romansa interaktif & visual novel puitis mobile portrait di hamparan bukit bunga putih dengan dinamika karakter Tsundere dan 4 ending filosofis Friedrich Nietzsche." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23104482'/%3E%3Ccircle cx='32' cy='20' r='9' fill='%23ffffff'/%3E%3Ccircle cx='44' cy='29' r='9' fill='%23ffffff'/%3E%3Ccircle cx='39' cy='43' r='9' fill='%23ffffff'/%3E%3Ccircle cx='25' cy='43' r='9' fill='%23ffffff'/%3E%3Ccircle cx='20' cy='29' r='9' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f7c948'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <main id="game-stage" role="application" aria-label="Simulasi Visual Novel Chronic Romantic">
-    <!-- LAYER CANVAS: Langit Harapan, Awan Kumulus, Pegunungan Biru Statis, Padang Bunga Putih Interaktif -->
+  <main id="game-stage" class="mode-title" role="application" aria-label="Chronic Romantic Mobile Edition">
+    <!-- LAYER CANVAS: Dunia 2.5D Scrolling 4 Zona Bukit Bunga, Langit Dinamis & Animasi Karakter Multi-Sendi -->
     <canvas id="world-canvas"></canvas>
 
-    <!-- OVERLAY PENCAHAYAAN HANGAT & KONTRAS TINGGI -->
+    <!-- OVERLAY PENCAHAYAAN SINEMATIK -->
     <div class="cinematic-lighting-overlay" aria-hidden="true"></div>
     <div class="vignette-overlay" aria-hidden="true"></div>
-
-    <!-- ANIMASI TRANSISI HALUS MENUJU ADEGAN RESOLUSI BERLARI BERSAMA -->
     <div id="transition-bloom" aria-hidden="true"></div>
 
-    <!-- TOP HUD: JUDUL, VARIABEL KEPEKAAN, JARAK EMOSIONAL & KONTROL -->
-    <header class="top-hud">
-      <div class="hud-card brand-cluster">
-        <h1>Chronic Romantic: Langit Harapan</h1>
-        <div id="chapter-subtitle" class="chapter-subtitle">Babak I — Bayang Pegunungan Biru</div>
-      </div>
+    <!-- =====================================================================
+         1. LAYAR JUDUL SINEMATIK (PORTRAIT MOBILE FIRST)
+         ===================================================================== -->
+    <section id="title-screen" class="title-screen visible" aria-label="Layar Utama">
+      <div class="title-card">
+        <div class="title-eyebrow">VISUAL NOVEL &amp; EKSPLORASI INTERAKTIF</div>
+        <h1 class="title-main">Chronic Romantic</h1>
+        <div class="title-sub">Di Bawah Langit Harapan</div>
+        <p class="title-quote">
+          “Seseorang harus masih memiliki kekacauan di dalam dirinya untuk dapat melahirkan bintang yang menari.”
+          <span>— Friedrich Nietzsche</span>
+        </p>
 
-      <div class="hud-card telemetry-cluster" aria-label="Indikator Emosional dan Kepekaan">
-        <!-- Variabel Kepekaan Pemain -->
-        <div class="meter-box" title="Tingkat Kepekaan membaca ketulusan tersembunyi (Dere) di balik penolakan tajam (Tsun). Capai 70%+ untuk membuka Resolusi Berlari Bersama.">
-          <div class="meter-header">
-            <span class="meter-label">Kepekaan Hati</span>
-            <span id="kepekaan-value" class="meter-value">35%</span>
-          </div>
-          <div class="meter-track">
-            <div id="kepekaan-fill" class="meter-fill kepekaan-fill" style="width: 35%;"></div>
-          </div>
+        <div id="title-progress-pill" class="title-progress-pill">
+          <span>✦ Ending Terbuka: <strong id="title-endings-count">0 / 4</strong></span>
+          <span>·</span>
+          <span>Kenangan: <strong id="title-items-count">0 / 5</strong></span>
         </div>
 
-        <!-- Metafora Pegunungan Biru Statis: Jarak Emosional -->
-        <div class="meter-box" title="Metafora Latar Pegunungan Biru Statis: jarak dingin yang menyusut seiring tumbuhnya Kepekaan.">
-          <div class="meter-header">
-            <span class="meter-label">Jarak Pegunungan Biru</span>
-            <span id="distance-value" class="meter-value">65 km</span>
-          </div>
-          <div class="meter-track">
-            <div id="distance-fill" class="meter-fill distance-fill" style="width: 65%;"></div>
-          </div>
-        </div>
-
-        <!-- Status Dinamika Tsundere -->
-        <div class="mood-badge" title="Fluktuasi emosional karakter antara Tsun (penolakan tajam) dan Dere (kepedulian tersembunyi)">
-          <span id="mood-dot" class="mood-dot"></span>
-          <span id="mood-label">Tsun Defensif (82% Tsun · 18% Dere)</span>
+        <div class="title-actions">
+          <button id="btn-continue-game" class="primary-action-btn title-btn hidden" type="button">
+            ▶ Lanjutkan Perjalanan
+          </button>
+          <button id="btn-new-game" class="primary-action-btn title-btn" type="button">
+            ✦ Mulai Kisah Baru
+          </button>
+          <button id="btn-title-gallery" class="secondary-action-btn title-btn" type="button">
+            📖 Galeri Ending &amp; Filosofi
+          </button>
         </div>
       </div>
+    </section>
 
-      <nav class="hud-card controls-cluster" aria-label="Kontrol Simulasi">
-        <button id="btn-instant-resolution" class="hud-btn" type="button" title="Langsung uji skenario akhir Berlari Bersama & Musik Ceria">
-          ✦ Demo Resolusi Lari Bersama
+    <!-- =====================================================================
+         2. COMPACT TOP HUD (1 BARIS RINGKAS UNTUK LAYAR PORTRAIT HP)
+         ===================================================================== -->
+    <header id="top-hud" class="top-hud" aria-label="Status Permainan">
+      <!-- Pill Kiri: Tap untuk melihat detail Kepekaan & Jarak Pegunungan -->
+      <button id="btn-telemetry-pill" class="hud-pill status-pill" type="button" aria-expanded="false">
+        <span id="mood-dot" class="mood-dot"></span>
+        <div class="status-pill-main">
+          <span id="chapter-subtitle" class="chapter-subtitle">Babak I · Kaki Bukit</span>
+          <div class="mini-meter-row">
+            <div class="mini-meter-track">
+              <div id="kepekaan-fill" class="mini-meter-fill" style="width: 35%;"></div>
+            </div>
+            <span id="kepekaan-value" class="mini-meter-val">35%</span>
+          </div>
+        </div>
+        <span id="focus-charges-badge" class="focus-badge" title="Energi Fokus Lensa Kepekaan">✦ 2</span>
+      </button>
+
+      <!-- Tombol Kanan: Tas Kenangan, Toggle Eksplorasi/Dialog, & Menu Bottom Sheet -->
+      <div class="hud-right-group">
+        <button id="btn-open-bag" class="hud-icon-btn" type="button" aria-label="Tas Kenangan" title="Kenangan & Item">
+          <span>🎒</span>
+          <span id="bag-count-badge" class="icon-counter">0</span>
         </button>
-        <button id="btn-meadow-view" class="hud-btn" type="button" title="Sembunyikan/Tampilkan panel dialog untuk berlari bebas di padang bunga">
-          Eksplorasi Padang Bunga
+        <button id="btn-meadow-view" class="hud-icon-btn" type="button" aria-label="Beralih Mode Eksplorasi atau Dialog" title="Eksplorasi / Dialog">
+          <span id="mode-toggle-icon">🌿</span>
         </button>
-        <button id="btn-open-log" class="hud-btn" type="button">
-          Log Narasi
+        <button id="btn-open-menu" class="hud-icon-btn" type="button" aria-label="Buka Menu Utama" title="Menu">
+          <span>☰</span>
         </button>
-        <button id="btn-audio-toggle" class="hud-btn" type="button">
-          Suara: Aktif
-        </button>
-        <button id="btn-reset-story" class="hud-btn" type="button" title="Ulangi kisah dari Babak I">
-          Ulangi
-        </button>
-      </nav>
+      </div>
+
+      <!-- Popover Ringkas Detail Emosi (Muncul saat Status Pill di-tap) -->
+      <div id="telemetry-popover" class="telemetry-popover" role="region" aria-label="Detail Emosional">
+        <div class="popover-row">
+          <span>Kepekaan Hati Raka</span>
+          <strong id="popover-kepekaan">35%</strong>
+        </div>
+        <div class="popover-row">
+          <span>Jarak Pegunungan Biru</span>
+          <strong id="distance-value">65 km</strong>
+        </div>
+        <div class="meter-track" style="margin-bottom: 8px;">
+          <div id="distance-fill" class="meter-fill distance-fill" style="width: 65%;"></div>
+        </div>
+        <div class="popover-row">
+          <span>Suasana Hati Alya</span>
+          <strong id="mood-label">Tsun Defensif</strong>
+        </div>
+        <div class="popover-row">
+          <span>Lokasi &amp; Waktu</span>
+          <strong id="zone-time-label">Jalan Setapak · Siang Cerah</strong>
+        </div>
+      </div>
     </header>
 
-    <!-- PETUNJUK INTERAKSI PADANG BUNGA -->
-    <aside class="meadow-hint-bar" aria-label="Petunjuk Kontrol Gerak Karakter">
-      <span>Gerakkan Karakter &amp; Sibak Bunga Putih:</span>
-      <span class="key-pill">A / D</span>
-      <span class="key-pill">◀ / ▶</span>
-      <span class="key-pill">Shift (Lari)</span>
-      <span>atau <strong>Klik Padang Rumput</strong></span>
-    </aside>
+    <!-- =====================================================================
+         3. PANDUAN TUJUAN & NOTIFIKASI TOAST RINGKAS
+         ===================================================================== -->
+    <div id="objective-banner" class="objective-banner" aria-live="polite">
+      <span class="objective-dot">✦</span>
+      <span id="objective-text">Geser analog kiri untuk mendekati Alya di bukit bunga.</span>
+    </div>
 
-    <!-- VISUAL NOVEL DIALOGUE STAGE -->
+    <div id="toast-notification" class="toast-notification" role="status" aria-live="polite"></div>
+
+    <!-- =====================================================================
+         4. KONTROL JEMPOL PORTRAIT (MODE EKSPLORASI)
+         ===================================================================== -->
+    <section id="explore-controls" class="explore-controls" aria-label="Kontrol Gerak Layar Sentuh">
+      <!-- Zona Jempol Kiri: Floating Virtual Analog Joystick -->
+      <div id="joystick-touch-area" class="joystick-touch-area" aria-label="Analog Gerak Karakter">
+        <div id="joystick-base" class="joystick-base">
+          <div class="joystick-ring"></div>
+          <div id="joystick-knob" class="joystick-knob"></div>
+        </div>
+        <div class="joystick-hint-label">Geser Jalan / Lari</div>
+      </div>
+
+      <!-- Zona Jempol Kanan: Tombol Kontekstual Besar + Lompat & Dash -->
+      <div class="action-buttons-area">
+        <button id="btn-context-action" class="context-action-btn hidden" type="button">
+          <span id="context-action-icon" class="ctx-icon">💬</span>
+          <span id="context-action-label" class="ctx-label">Sapa Alya</span>
+        </button>
+
+        <div class="secondary-touch-row">
+          <button id="btn-jump-action" class="round-touch-btn" type="button" aria-label="Lompat">
+            <span class="touch-icon">⤴</span>
+            <span class="touch-sub">Lompat</span>
+          </button>
+          <button id="btn-dash-action" class="round-touch-btn" type="button" aria-label="Lari Cepat">
+            <span class="touch-icon">💨</span>
+            <span class="touch-sub">Lari</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. PANGGUNG VISUAL NOVEL PORTRAIT (POTRET HIDUP + DIALOG ERGONOMIS)
+         ===================================================================== -->
     <section id="vn-stage-bottom" class="vn-stage-bottom" aria-label="Dialog Visual Novel">
+      <!-- Baris Atas Kartu: Potret Half-Body Hidup Alya + Tombol Lipat ke Eksplorasi -->
+      <div class="vn-portrait-row">
+        <div id="portrait-floating-wrap" class="portrait-floating-wrap">
+          <div id="portrait-emote-bubble" class="portrait-emote-bubble">!</div>
+          <div id="portrait-svg-container" aria-label="Potret Ekspresi Hidup Alya Kirana"></div>
+          <div id="portrait-mood-tag" class="portrait-mood-tag">TSUN · DEFENSIF</div>
+        </div>
+
+        <div class="vn-side-tools">
+          <button id="toggle-lens-btn" class="lens-pill-btn" type="button">
+            <span class="lens-star">✦</span>
+            <span id="lens-btn-text">Lensa Hati (2)</span>
+          </button>
+          <button id="btn-quick-explore" class="quick-explore-btn" type="button">
+            🌿 Jalan di Bukit
+          </button>
+        </div>
+      </div>
+
       <!-- Lensa Subteks: Mengungkap Dere di balik Tsun -->
       <div id="subtext-lens-box" class="subtext-lens-box" role="region" aria-live="polite">
         <div class="subtext-icon">✦</div>
         <div class="subtext-content">
-          <div class="subtext-title">Lensa Kepekaan — Membaca Kepedulian Tersembunyi (Dere)</div>
+          <div class="subtext-title">Lensa Kepekaan — Bahasa Tubuh &amp; Subteks Dere</div>
           <div id="subtext-dere-clue" class="subtext-dere-clue"></div>
         </div>
       </div>
 
-      <!-- Kartu Utama Potret & Dialog -->
-      <div class="vn-dialogue-card">
-        <!-- Potret SVG Ekspresif Alya Kirana -->
-        <div class="portrait-column">
-          <div id="portrait-mood-tag" class="portrait-mood-tag">TSUN · DEFENSIF</div>
-          <div id="portrait-svg-container" aria-label="Potret Ekspresi Alya Kirana"></div>
+      <!-- Kartu Dialog Utama -->
+      <div id="vn-dialogue-card" class="vn-dialogue-card">
+        <div class="dialogue-top-row">
+          <div class="speaker-badge-group">
+            <span id="speaker-name" class="speaker-name">Alya Kirana</span>
+            <span id="speaker-role" class="speaker-role">Padang Bunga Putih</span>
+          </div>
+          <span id="typing-skip-hint" class="typing-skip-hint">Tap untuk lanjut ▾</span>
         </div>
 
-        <!-- Kolom Narasi Puitis, Dialog & Pilihan -->
-        <div class="dialogue-column">
-          <div class="dialogue-top-row">
-            <div class="speaker-badge-group">
-              <span id="speaker-name" class="speaker-name">Alya Kirana</span>
-              <span id="speaker-role" class="speaker-role">Pasangan Tsundere · Di Padang Bunga Putih</span>
-            </div>
-            <div class="dialogue-utility-btns">
-              <button id="toggle-lens-btn" class="lens-btn" type="button" title="Gunakan kepekaan batin untuk melihat makna tersembunyi di balik kata-kata tajam Alya">
-                ✦ Baca Isyarat Hati (Subteks Dere)
-              </button>
-            </div>
-          </div>
+        <!-- Narasi Puitis -->
+        <blockquote id="poetic-narration" class="poetic-narration"></blockquote>
 
-          <!-- Narasi Puitis Mendalam -->
-          <blockquote id="poetic-narration" class="poetic-narration"></blockquote>
+        <!-- Ucapan Karakter & Bahasa Tubuh -->
+        <div id="spoken-dialogue" class="spoken-dialogue"></div>
+        <div id="body-language-cue" class="body-language-cue"></div>
 
-          <!-- Dialog Karakter (Tsun + Petunjuk Dere) -->
-          <div id="spoken-dialogue" class="spoken-dialogue"></div>
+        <!-- Umpan Balik Reaksi -->
+        <div id="reaction-feedback" class="reaction-feedback" role="status" aria-live="polite"></div>
 
-          <!-- Umpan Balik Reaksi Emosional -->
-          <div id="reaction-feedback" class="reaction-feedback" role="status" aria-live="polite"></div>
+        <!-- Pilihan Respons Pemain (Tanpa Label Spoiler!) -->
+        <div id="choices-container" class="choices-container" role="group" aria-label="Pilihan Respons Dialog"></div>
 
-          <!-- Pilihan Respons Pemain -->
-          <div id="choices-container" class="choices-container" role="group" aria-label="Pilihan Respons Dialog"></div>
+        <!-- Tombol Lanjut Lebar Penuh Ramah Jempol -->
+        <div id="next-action-row" class="next-action-row">
+          <button id="next-scene-btn" class="primary-action-btn full-width-btn" type="button">
+            Lanjutkan →
+          </button>
+        </div>
+      </div>
+    </section>
 
-          <!-- Tombol Lanjut ke Babak / Resolusi Berikutnya -->
-          <div id="next-action-row" class="next-action-row">
-            <button id="next-scene-btn" class="primary-action-btn" type="button">
-              Melangkah ke Babak Berikutnya →
+    <!-- =====================================================================
+         6. OVERLAY MINI-GAME INTERAKTIF PORTRAIT
+         ===================================================================== -->
+    <section id="minigame-overlay" class="minigame-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="minigame-title">
+      <div class="minigame-card">
+        <div class="minigame-header">
+          <span id="minigame-badge" class="minigame-badge">MOMEN INTERAKTIF</span>
+          <h2 id="minigame-title" class="minigame-title">Merangkai Mahkota Bunga</h2>
+          <p id="minigame-desc" class="minigame-desc"></p>
+        </div>
+        <div id="minigame-stage" class="minigame-stage"></div>
+        <div class="minigame-footer">
+          <div id="minigame-status" class="minigame-status"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. LAYAR ENDING FILOSOFIS NIETZSCHE (4 RUTE)
+         ===================================================================== -->
+    <section id="ending-screen" class="ending-screen hidden" role="dialog" aria-modal="true" aria-labelledby="ending-title">
+      <div class="ending-card">
+        <div class="ending-scroll-body">
+          <div id="ending-code-badge" class="ending-code-badge">ENDING I DARI IV</div>
+          <h2 id="ending-title" class="ending-title">Amor Fati: Langkah di Bawah Langit Harapan</h2>
+          <div id="ending-subtitle" class="ending-subtitle">True Resolution</div>
+
+          <p id="ending-epilogue-text" class="ending-epilogue-text"></p>
+
+          <blockquote class="nietzsche-quote-box">
+            <div id="ending-nietzsche-quote" class="nietzsche-quote-text"></div>
+            <footer id="ending-nietzsche-source" class="nietzsche-quote-source"></footer>
+            <div id="ending-nietzsche-reflection" class="nietzsche-reflection"></div>
+          </blockquote>
+
+          <div id="ending-stats-row" class="ending-stats-row"></div>
+        </div>
+
+        <div class="ending-actions">
+          <button id="btn-ending-freerun" class="primary-action-btn full-width-btn" type="button">
+            ✦ Berlari Bebas di Padang Bunga
+          </button>
+          <div class="ending-sub-actions">
+            <button id="btn-ending-gallery" class="secondary-action-btn" type="button">
+              📖 Galeri 4 Ending
+            </button>
+            <button id="btn-ending-replay" class="secondary-action-btn" type="button">
+              ↺ Cari Rute Lain
             </button>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- =====================================================================
+         8. BOTTOM SHEET MENU UTAMA (RAMAH JEMPOL HP)
+         ===================================================================== -->
+    <div id="bottom-menu-sheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="menu-sheet-title">
+      <div class="bottom-sheet-card">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <h2 id="menu-sheet-title">Menu Perjalanan</h2>
+          <button id="btn-close-menu" class="sheet-close-btn" type="button">✕</button>
+        </div>
+
+        <div class="sheet-grid">
+          <button id="btn-audio-toggle" class="sheet-item-btn" type="button">
+            <span class="sheet-item-icon">🔊</span>
+            <span id="audio-label-text" class="sheet-item-label">Suara: Aktif</span>
+          </button>
+          <button id="btn-haptic-toggle" class="sheet-item-btn" type="button">
+            <span class="sheet-item-icon">📳</span>
+            <span id="haptic-label-text" class="sheet-item-label">Getar: Aktif</span>
+          </button>
+          <button id="btn-open-log" class="sheet-item-btn" type="button">
+            <span class="sheet-item-icon">📜</span>
+            <span class="sheet-item-label">Log Narasi</span>
+          </button>
+          <button id="btn-open-gallery" class="sheet-item-btn" type="button">
+            <span class="sheet-item-icon">🏛️</span>
+            <span class="sheet-item-label">4 Ending Nietzsche</span>
+          </button>
+          <button id="btn-instant-resolution" class="sheet-item-btn" type="button">
+            <span class="sheet-item-icon">✨</span>
+            <span class="sheet-item-label">Demo Lari Bersama</span>
+          </button>
+          <button id="btn-back-title" class="sheet-item-btn" type="button">
+            <span class="sheet-item-icon">🏠</span>
+            <span class="sheet-item-label">Layar Judul</span>
+          </button>
+        </div>
+
+        <button id="btn-reset-story" class="danger-outline-btn" type="button">
+          ↺ Ulangi Kisah Baru dari Babak I
+        </button>
+      </div>
+    </div>
+
+    <!-- MODAL TAS KENANGAN & ITEM INTERAKTIF -->
+    <div id="modal-bag" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-bag-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="modal-bag-title">Tas Kenangan Bukit Bunga</h2>
+          <button id="btn-close-bag" class="sheet-close-btn" type="button">✕</button>
+        </div>
+        <div id="modal-bag-body" class="modal-body"></div>
+      </div>
+    </div>
+
     <!-- MODAL LOG NARASI -->
     <div id="modal-log" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-log-title">
       <div class="modal-card">
         <div class="modal-header">
-          <h2 id="modal-log-title">Jejarak Hati &amp; Log Narasi Puitis</h2>
-          <button id="btn-close-log" class="hud-btn" type="button">Tutup ✕</button>
+          <h2 id="modal-log-title">Jejak Hati &amp; Log Percakapan</h2>
+          <button id="btn-close-log" class="sheet-close-btn" type="button">✕</button>
         </div>
         <div id="modal-log-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- MODAL GALERI 4 ENDING & FILOSOFI NIETZSCHE -->
+    <div id="modal-gallery" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-gallery-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="modal-gallery-title">Galeri 4 Ending &amp; Kutipan Nietzsche</h2>
+          <button id="btn-close-gallery" class="sheet-close-btn" type="button">✕</button>
+        </div>
+        <div id="modal-gallery-body" class="modal-body"></div>
       </div>
     </div>
   </main>
@@ -159,6 +355,7 @@
   <script src="js/audio.js"></script>
   <script src="js/world.js"></script>
   <script src="js/narrative.js"></script>
+  <script src="js/minigames.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

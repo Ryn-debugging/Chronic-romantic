@@ -367,6 +367,51 @@ class AudioEngine {
       }, i * 85);
     });
   }
+
+  playJumpSound() {
+    if (!this.isInitialized || this.isMuted || !this.ctx) return;
+    const now = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(290, now);
+    osc.frequency.exponentialRampToValueAtTime(540, now + 0.18);
+    gain.gain.setValueAtTime(0.08, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+    osc.connect(gain);
+    gain.connect(this.sfxGain);
+    osc.start(now);
+    osc.stop(now + 0.22);
+  }
+
+  playCollectChime() {
+    if (!this.isInitialized) this.init();
+    if (this.isMuted || !this.ctx) return;
+    [659.25, 880.0, 1174.66, 1318.51].forEach((f, i) => {
+      setTimeout(() => {
+        this.playTone({
+          freq: f,
+          type: 'triangle',
+          duration: 0.45,
+          volume: 0.12,
+          attack: 0.01,
+          destination: this.sfxGain
+        });
+      }, i * 48);
+    });
+  }
+
+  playTypeTick(pitchOffset = 0) {
+    if (!this.isInitialized || this.isMuted || !this.ctx) return;
+    this.playTone({
+      freq: 640 + pitchOffset,
+      type: 'sine',
+      duration: 0.045,
+      volume: 0.028,
+      attack: 0.005,
+      destination: this.sfxGain
+    });
+  }
 }
 
 window.AudioEngine = AudioEngine;

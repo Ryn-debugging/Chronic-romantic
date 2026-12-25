@@ -1,38 +1,50 @@
-# Chronic Romantic: Di Bawah Langit Harapan
+# Chronic Romantic: Di Bawah Langit Harapan (Portrait Mobile Edition)
 
-**Simulasi Romansa & Visual Novel Interaktif HTML5** yang memadukan arsitektur JavaScript Canvas 2D berefisiensi tinggi, sintesis musik prosedural Web Audio API, dan narasi puitis yang mendalam.
+**Simulasi Romansa Eksplorasi 2.5D & Visual Novel Interaktif HTML5 / Android APK** yang dirancang khusus untuk kenyamanan layar **Portrait HP** (*Thumb-Zone Ergonomics*), memadukan animasi karakter multi-sendi 60 FPS, sintesis musik prosedural Web Audio API, dan **4 Multi-Ending Filosofis Friedrich Nietzsche**.
 
 ---
 
-## Pilar Arsitektur & Narasi
+## Fitur Utama Versi Pengembangan Tuntas
 
-### 1. Atmosfer & Langit Harapan (`MeadowWorld.renderSkyOfHope` & `renderCumulusClouds`)
-- **Gradien Langit Kontras Tinggi**: Menggunakan multi-stop Canvas `LinearGradient` dan `RadialGradient` yang memadukan biru safir zenith (`#104482`), biru langit cerah (`#2874c2`), hingga cakrawala keemasan hangat (`#ffe7b8`) yang kian menghangat seiring bertumbuhnya variabel **Kepekaan** pemain.
-- **Awan Kumulus Megah**: Formasi awan kumulus berlapis (*base*, *mid*, *crown*, *crest*) dengan pencahayaan *rim-light* matahari putih-gading keemasan dan bayangan kontras tinggi di bagian dasar awan.
-- **Sinar Harapan Sinematik (*Crepuscular God Rays*)**: Berkas sinar matahari diagonal dan partikel cahaya (*bokeh motes*) yang merepresentasikan impian sinematik protagonis (Raka) akan cinta yang murni.
+### 1. UI/UX Ergonomis Khusus Layar HP Portrait (`index.html` & `css/styles.css`)
+- **Layar Judul Sinematik & Auto-Save Offline (`localStorage`)**: Menyimpan progres babak, koleksi item kenangan (`0/5`), dan galeri ending yang sudah terbuka (`0/4`) secara otomatis.
+- **Compact Top Status Pill (1 Baris Ringkas)**: Menggantikan tumpukan kartu lama agar **>85% layar Portrait menampilkan dunia langit, pegunungan, dan padang bunga**. Tap pada pill atas untuk membuka detail *Jarak Pegunungan Biru* dan lokasi.
+- **Kontrol Jempol Bawah (*Thumb-Zone Controls*)**:
+  - **Jempol Kiri**: *Floating Virtual Analog Joystick* 2.5D (geser pelan untuk berjalan santai, geser penuh untuk berlari menyibak bunga).
+  - **Jempol Kanan**: Tombol **Lompat (`⤴`)**, **Lari Cepat (`💨`)**, serta **Tombol Aksi Kontekstual Besar (`💬 Bicara dengan Alya` / `🍵 Periksa Item`)** yang otomatis menyala saat mendekati target.
+  - **Bottom Sheet Menu**: Seluruh menu sekunder (*Suara, Getar/Haptic, Log Narasi, Galeri 4 Ending Nietzsche, Demo Lari Bersama*) tersimpan rapi dalam *drawer* bawah yang mudah dijangkau satu jempol.
 
-### 2. Latar Pegunungan Jauh (`MeadowWorld.renderStaticBlueMountains`)
-- **Pegunungan Biru Statis (0 Parallax)**: Tiga lapis siluet pegunungan biru bersalju yang tetap statis di kejauhan meskipun angin dan karakter bergerak di latar depan.
-- **Metafora Naratif & Visual**: Merepresentasikan rintangan dingin dan **Jarak Emosional** (`100 - Kepekaan`) yang harus ditempuh untuk memahami hati pasangan yang tertutup. Kabut dingin di kaki pegunungan berangsur-angsur berubah menjadi kilau hangat keemasan ketika `Kepekaan` pemain meningkat.
+### 2. Animasi Karakter Multi-Sendi & Kamera Scrolling 4 Zona (`js/world.js`)
+- **Kinematika Prosedural 2-Sendi (*2-Bone Limb Kinematics*)**: Lutut dan siku menekuk alami saat melangkah/berlari/melompat, dilengkapi kemiringan badan (*body lean*), efek pegas *squash & stretch* saat mendarat, ayunan syal/rambut (*spring lag*), kedipan mata, dan balon dialog ambient di atas kepala Alya.
+- **Bentang Dunia Luas (3.5x Lebar Layar) Lintas 4 Zona**:
+  1. **Zona 1 — Jalan Setapak Kaki Bukit**
+  2. **Zona 2 — Pohon Ek Harapan & Bangku Kayu**
+  3. **Zona 3 — Telaga Cermin Langit**
+  4. **Zona 4 — Puncak Padang Bunga Putih**
+- **Siklus Waktu Dinamis**: Atmosfer langit, awan kumulus, dan pencahayaan berevolusi dari **Siang Cerah** → **Golden Hour** → **Senja Lembayung Berbintang** → **Fajar Langit Harapan**.
 
-### 3. Hamparan Padang Bunga Interaktif (`MeadowWorld.update` & `drawSingleWhiteFlower`)
-- **Ratusan Bunga Putih Kecil & Bilah Rumput**: Tersebar di berbagai bidang kedalaman (*depth-sorted*) sehingga bunga di latar depan membingkai langkah kaki karakter.
-- **Fisika Pegas Reaktif terhadap Koordinat Karakter**:
-  - Setiap bunga putih menghitung jarak Euclidean terhadap koordinat `(x, y)` dan kecepatan lari `vx` dari Protagonis (**Raka**) maupun **Alya Kirana**.
-  - Saat karakter berlari melewati koordinat bunga (`dist < interactionRadius`), bunga menerima impuls sudut (`angularVel`) yang membuatnya merunduk menyibak jalan lalu memantul kembali secara alami melalui persamaan pegas Hooke (`springForce = (windAngle - angle) * k`) dan *damping*.
-  - Berlari melewati hamparan bunga juga menerbangkan partikel kelopak bunga putih (`PetalParticle`) ke udara.
+### 3. Mekanik Gameplay Aktif & 3 Touch Mini-Games (`js/minigames.js` & `js/main.js`)
+- **Eksplorasi Tas Kenangan (*World Hotspots*)**: Temukan 5 item tersembunyi di sepanjang 4 zona (*Termos Chamomile Berinisial, Buku Sketsa Bukit, Saputangan Bordir, Bunga Putih Kelopak Enam I & II*) untuk menambah energi **Fokus Lensa Hati (`✦`)** sekaligus membuka **opsi dialog rahasia**.
+- **Lensa Kepekaan Tanpa Spoiler Gratis**: Pilihan dialog tidak lagi membocorkan jawaban benar; gunakan energi *Fokus Hati* untuk membaca kontradiksi bahasa tubuh *Dere* di balik kalimat tajam *Tsun*.
+- **3 Momen Interaktif (*Micro-Gameplay*)**:
+  1. *Menangkap Saputangan di Angin Bukit*
+  2. *Merangkai Mahkota Bunga Putih* (langsung dikenakan Alya pada sprite dunia & potret SVG!)
+  3. *Detak Keberanian — Genggam Tangan Alya*
+- **Live SVG Portrait & Typewriter Lip-Sync**: Potret *half-body* Alya berkedip alami, menggerakkan bibir mengikuti ketikan suara dialog, serta mengenakan mahkota bunga putih buatan pemain.
 
-### 4. Dinamika Karakter Tsundere (`TSUNDERE_DIALOGUE_ARRAY` di `js/narrative.js`)
-- **Alya Kirana**: Karakter wanita yang ekspresif namun fluktuatif, divisualisasikan baik sebagai sprite animasi di tengah padang bunga maupun sebagai potret vektor SVG ekspresif di panel Visual Novel.
-- **Struktur Array Dialog Tsun + Dere**:
-  - `tsunSurface`: Penolakan tajam, nada defensif, dan keluhan di permukaan.
-  - `dereHiddenCues` & `subtextHint`: Kepedulian tersembunyi (membawakan termos teh chamomile hangat, membersihkan debu rumput dengan saputangan, mempersempit jarak berdiri) yang dapat dianalisis pemain menggunakan fitur **"Baca Isyarat Hati (Subteks Dere)"**.
-
-### 5. Resolusi & Kemenangan Naratif (`triggerResolutionVictory` & `AudioEngine`)
-- Ketika variabel **`Kepekaan`** mencapai ambang kemenangan (`>= 70%`) di puncak cerita (atau melalui tombol **Demo Resolusi Lari Bersama** di HUD):
-  1. **Animasi Transisi Halus**: Kilau cahaya putih-keemasan (`#transition-bloom`) menyapu layar diikuti hujan kelopak bunga putih.
-  2. **Musik Ceria Prosedural**: `AudioEngine` melakukan *crossfade* otomatis dari tema piano kontemplatif menuju melodi mayor ceria (*"Langkah di Bawah Langit Harapan"*).
-  3. **Adegan Berlari Bersama**: Raka dan Alya berlari berdampingan melintasi padang rumput luas, sementara ratusan bunga putih kecil meliuk dan berayun mengikuti koordinat langkah kaki mereka berdua.
+### 4. Delapan Babak & 4 Multi-Ending Filosofi Friedrich Nietzsche (`js/narrative.js`)
+1. **Ending I (Secret True Ending) — *Bintang yang Menari di Atas Bukit Bunga***
+   - Syarat: `Kepekaan >= 80%` + merangkai **Mahkota Bunga Putih**.
+   - Kutipan: *Thus Spoke Zarathustra* (Prolog, §5) — merangkul kekacauan batin (*Tsun* & *Dere*) hingga melahirkan bintang yang menari.
+2. **Ending II (True Ending) — *Amor Fati: Mencintai Setiap Duri & Kelopak***
+   - Syarat: `Kepekaan >= 72%`.
+   - Kutipan: *Ecce Homo* (“Why I Am So Clever”, §10) — mencintai seluruh takdir perjalanan tanpa ingin mengubah satu duri pun darinya.
+3. **Ending III (Sweet Tsundere Ending) — *Kembalinya yang Abadi di Bukit Angin***
+   - Syarat: `Kepekaan 50% – 71%`.
+   - Kutipan: *The Gay Science* (§341 — *Eternal Recurrence*) — kesediaan mengulangi ribuan perdebatan kecil dan pertemuan yang sama selamanya.
+4. **Ending IV (Contemplative Ending) — *Sang Pengembara & Bayang Pegunungan Biru***
+   - Syarat: `Kepekaan < 50%`.
+   - Kutipan: *Human, All Too Human* (§638 — *Sang Pengembara*) — jarak dan kesunyian sebagai guru bagi mata batin yang lebih peka.
 
 ---
 
@@ -40,55 +52,24 @@
 
 ```text
 Chronic-romantic/
-├── index.html          # Struktur utama HTML5, HUD Kepekaan, dan Panggung Visual Novel
+├── index.html          # UI Portrait Mobile, Layar Judul, Kontrol Jempol & VN Stage
 ├── css/
-│   └── styles.css      # Desain sinematik daylight glassmorphism & tata letak responsif Android
+│   └── styles.css      # Tata letak Portrait ergonomis, safe-area, glassmorphism & animasi
 ├── js/
-│   ├── audio.js        # Web Audio API synthesizer (Musik Kontemplatif, Musik Ceria & SFX)
-│   ├── world.js        # Engine Canvas 2D (Langit, Awan Kumulus, Gunung Statis, Fisika Bunga)
-│   ├── narrative.js    # Array Dialog Tsundere, Narasi Puitis, Resolusi & Potret SVG
-│   └── main.js         # Pengendali utama game loop, input sentuh/keyboard, dan state Kepekaan
-├── android/            # Proyek Android native (Capacitor v6, Fullscreen Immersive WebView, Ikon & Splash)
-├── scripts/
-│   └── build-web.js    # Skrip sinkronisasi aset HTML5 ke direktori www/
-├── .github/workflows/
-│   └── build-android-apk.yml # CI otomatis GitHub Actions untuk membangun Android APK
-├── capacitor.config.json
-├── package.json
-└── README.md           # Dokumentasi arsitektur & panduan interaksi
+│   ├── audio.js        # Web Audio API synthesizer (Musik Kontemplatif, Ceria & SFX Interaktif)
+│   ├── world.js        # Engine 2.5D 4 Zona Scrolling, Kinematika 2-Sendi & Fisika Bunga
+│   ├── minigames.js    # 3 Touch Mini-Games (Saputangan Angin, Mahkota Bunga, Detak Hati)
+│   ├── narrative.js    # 8 Babak Cerita, Live SVG Portrait & 4 Ending Filosofi Nietzsche
+│   └── main.js         # Game controller, Virtual Analog, Auto-Save, Lensa Fokus & Galeri
+├── android/            # Proyek Android Capacitor (Portrait Locked + Haptic Vibration + Fullscreen)
+└── scripts/
+    └── build-web.js    # Sinkronisasi aset web ke www/ untuk bundling APK
 ```
 
-## Cara Menjalankan (Web)
-
-Buka `index.html` secara langsung di peramban modern atau jalankan server HTTP statis:
-
-```bash
-python3 -m http.server 8080
-```
-
-## Port Android APK (Capacitor)
-
-Proyek ini telah di-*porting* menjadi aplikasi **Android APK** (`com.ryndebugging.chronicromantic`) dengan dukungan:
-- **Fullscreen Immersive Mode** (`MainActivity.java`) & akselerasi perangkat keras (`hardwareAccelerated="true"`).
-- **Kontrol Sentuh & Seret Padang Bunga** (*touch-drag* untuk menggerakkan karakter dan menyibak bunga putih kecil secara mulus di layar sentuh Android).
-- **Tata Letak Responsif Portrait & Landscape** dengan dukungan *safe-area inset*.
-- **Ikon Aplikasi Adaptif & Splash Screen Kustom** untuk seluruh kepadatan layar (`mdpi` – `xxxhdpi`).
-- **100% Offline Playable** termasuk sintesis musik Web Audio API tanpa koneksi internet.
-
-### Membangun APK Secara Lokal
-
-Prasyarat: Node.js 20+, Java 17 (JDK), dan Android SDK Platform 34 (`ANDROID_HOME`).
+## Membangun Android APK
 
 ```bash
 npm install
 npm run android:debug
 # Output: android/app/build/outputs/apk/debug/app-debug.apk
 ```
-
-Untuk *Release APK* bertanda tangan digital, atur variabel lingkungan `RELEASE_STORE_FILE`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_ALIAS`, dan `RELEASE_KEY_PASSWORD`, lalu jalankan:
-
-```bash
-npm run android:release
-# Output: android/app/build/outputs/apk/release/app-release.apk
-```
-
